@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+    <title>Vaibhav Amane Portfolio 👋</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon 
+    <link rel="apple-touch-icon" sizes="180x180" href="../static/assets/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../static/assets/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../static/assets/favicon_io/favicon-16x16.png">-->
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #1e40af;
+            --accent-color: #f97316;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .active {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        
+        .skill-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #e5e7eb;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .timeline-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 48px;
+            height: calc(100% - 24px);
+            width: 2px;
+            background-color: #d1d5db;
+        }
+        
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dark-mode {
+            background-color: #1f2937;
+            color: #f9fafb;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-sm shadow-md z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-xl font-bold text-blue-600">Portfolio</a>
+                
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-button" class="lg:hidden text-black-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                
+                <!-- Desktop menu -->
+                <div class="hidden lg:flex space-x-8">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#qualification" class="nav-link">Qualification</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                
+                <!-- Theme toggle 
+                <button id="theme-toggle" class="hidden lg:block text-gray-600 hover:text-blue-600">
+                    <i class="fas fa-moon"></i>-->
+                </button>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="hidden lg:hidden mt-4 space-y-3">
+                <a href="#home" class="block nav-link active">Home</a>
+                <a href="#about" class="block nav-link">About</a>
+                <a href="#skills" class="block nav-link">Skills</a>
+                <a href="#qualification" class="block nav-link">Qualification</a>
+                <a href="#projects" class="block nav-link">Projects</a>
+                <a href="#contact" class="block nav-link">Contact</a>
+                <!--<button id="mobile-theme-toggle" class="block text-left nav-link">
+                    <i class="fas fa-moon mr-2"></i>Toggle Theme
+                </button>-->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-20 pb-16 lg:pt-24 lg:pb-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                <div class="lg:w-1/2 mb-10 lg:mb-0">
+                    <h1 class="text-4xl lg:text-5xl font-bold mb-4">Hi, I'm <span class="text-orange-600">Vaibhav Amane</span></h1>
+                    <h2 class="text-2xl lg:text-3xl font-semibold mb-3">Developer</h2>
+                    <p class="text-lg text-gray-600 mb-6">Data Analyst | Business Analyst | Power BI Developer</p>
+                    <p class="text-gray-700 mb-8">I transform complex data into actionable insights and build scalable solutions for business intelligence.</p>
+                    <div class="flex space-x-4 mb-8">
+                        <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition duration-300">
+                            Contact Me <i class="fas fa-paper-plane ml-2"></i>
+                        </a>
+                        <a href="../static/assets/pdf/Vaibhav_Amane_Resume.pdf" target="_blank" class="border border-blue-600 text-blue-600 hover:bg-blue-50 px-6 py-3 rounded-lg font-semibold transition duration-300">
+                            Download CV <i class="fas fa-download ml-2"></i>
+                        </a>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="https://www.linkedin.com/in/vaibhavamane/" target="_blank" class="text-gray-600 hover:text-blue-600 text-2xl">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://github.com/vaibhavamane" target="_blank" class="text-gray-600 hover:text-gray-900 text-2xl">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="mailto:vaibhavamane05@gmail.com" class="text-gray-600 hover:text-red-600 text-2xl">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:w-2/5 flex justify-center">
+                    <div class="relative">
+                        <div class="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-white shadow-xl">
+                            <img src="../static/assets/img/Profile.png" alt="Vaibhav Amane" class="w-full h-full object-cover object-[center_10%]">
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">About Me</h2>
+            <div class="w-24 h-1 bg-blue-600 mx-auto mb-12"></div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                    <p class="text-gray-700 mb-6">
+                        I am a Junior Data Analyst with hands-on experience in budget forecasting and financial planning, working on enterprise-level projects for Hindustan Unilever Limited (HUL) at Algorisys Technologies Pvt. Ltd.
+                    </p>
+                    <p class="text-gray-700 mb-6">
+                        I specialize in IBM Planning Analytics (TM1), Cognos Analytics, Power BI, and Excel, supporting monthly and annual forecast cycles through accurate data validation and reporting.
+                    </p>
+                    <p class="text-gray-700 mb-6">
+                        My role involves collaborating closely with business users to understand requirements and translate them into effective data models, dashboards, and reporting solutions. I have strong experience in forecast input validation, cube reconciliation, system releases, and production support, ensuring reliable and timely business insights.
+                    </p>
+                    <p class="text-gray-700 mb-6">
+                        In addition to planning and BI tools, I leverage Python, SQL, and analytical libraries such as NumPy, Pandas, Matplotlib, and Seaborn to automate data processing and build reusable, self-service reporting solutions.
+                    </p>
+                    <p class="text-gray-700">
+                        I am continuously learning and improving my skills, with a strong interest in data analytics, financial planning, and business intelligence, and I aim to deliver accurate, scalable, and user-focused data solutions.
+                    </p>
+                </div>
+                
+                <div class="flex justify-center mt-10">
+                    <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition duration-300">
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">Skills</h2>
+            <div class="w-24 h-1 bg-blue-600 mx-auto mb-12"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Data Analytics Skills -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-chart-bar text-blue-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Data Analytics</h3>
+                    </div>
+                    
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">Excel</span>
+                                <span class="text-blue-600 font-medium">Intermediate</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">Power BI</span>
+                                <span class="text-blue-600 font-medium">Intermediate</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">Tableau</span>
+                                <span class="text-blue-600 font-medium">Intermediate</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">SQL</span>
+                                <span class="text-blue-600 font-medium">Intermediate</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">IBM Planning Analytics</span>
+                                <span class="text-blue-600 font-medium">Intermediate</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Programming Skills -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-code text-green-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Programming</h3>
+                    </div>
+                    
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">Python</span>
+                                <span class="text-blue-600 font-medium">Advanced</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">C++</span>
+                                <span class="text-blue-600 font-medium">Intermediate</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">Git & GitHub</span>
+                                <span class="text-blue-600 font-medium">Intermediate</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Web Development Skills -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-globe text-purple-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Web Development</h3>
+                    </div>
+                    
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">HTML5</span>
+                                <span class="text-blue-600 font-medium">Advanced</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">CSS3</span>
+                                <span class="text-blue-600 font-medium">Advanced</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">Bootstrap 5</span>
+                                <span class="text-blue-600 font-medium">Intermediate</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">Responsive Design</span>
+                                <span class="text-blue-600 font-medium">Intermediate</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Qualification Section -->
+    <section id="qualification" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">Qualifications</h2>
+            <div class="w-24 h-1 bg-blue-600 mx-auto mb-12"></div>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- Education -->
+                <div class="mb-12">
+                    <h3 class="text-2xl font-bold mb-8 flex items-center">
+                        <i class="fas fa-graduation-cap text-blue-600 mr-3"></i> Education
+                    </h3>
+                    
+                    <div class="relative">
+                        <!-- Timeline item 1 -->
+                        <div class="timeline-item relative pl-16 pb-10">
+                            <div class="absolute left-0 top-0 w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-1">B.E Computer Science and Engineering</h4>
+                            <p class="text-gray-600 mb-2">Chhatrapati Shivaji Maharaj Institute of Technology</p>
+                            <div class="flex items-center text-gray-500">
+                                <i class="far fa-calendar-alt mr-2"></i>
+                                <span>2021 - 2024</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Timeline item 2 -->
+                        <div class="timeline-item relative pl-16 pb-10">
+                            <div class="absolute left-0 top-0 w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">
+                                <i class="fas fa-school"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-1">Higher Secondary</h4>
+                            <p class="text-gray-600 mb-2">S.E.S Polytechnic Solapur</p>
+                            <div class="flex items-center text-gray-500">
+                                <i class="far fa-calendar-alt mr-2"></i>
+                                <span>2019 - 2021</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Timeline item 3 -->
+                        <div class="timeline-item relative pl-16">
+                            <div class="absolute left-0 top-0 w-12 h-12 bg-blue-400 rounded-full flex items-center justify-center text-white font-bold">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-1">Primary and High School</h4>
+                            <p class="text-gray-600 mb-2">Shri Siddeshwar English Medium High School</p>
+                            <div class="flex items-center text-gray-500">
+                                <i class="far fa-calendar-alt mr-2"></i>
+                                <span>2007 - 2019</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Skills Timeline -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 flex items-center">
+                        <i class="fas fa-briefcase text-blue-600 mr-3"></i> Skills Timeline
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-xl shadow p-6">
+                            <h4 class="text-lg font-bold mb-4 text-blue-600">Professional Skills</h4>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>IBM Planning Analytics (On Work Experience)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>IBM Cognos Analytics (On Work Experience)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Data Structures & Algorithms (UDEMY & CodeWithHarry)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow p-6">
+                            <h4 class="text-lg font-bold mb-4 text-blue-600">Technical Skills</h4>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>AWS (Youtube & Udemy)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Tableau (Youtube & Udemy)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Power BI (Youtube & Udemy)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Python Libraries (Youtube)</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">Projects</h2>
+            <div class="w-24 h-1 bg-blue-600 mx-auto mb-12"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-chart-line text-blue-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">HR Analytics</h3>
+                        <p class="text-gray-600 mb-4">Data analytics project for human resources insights and reporting.</p>
+                        <a href="https://github.com/vaibhavamane/HR-Analytics" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium">
+                            View Project <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-laptop-code text-green-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Bank Analysis</h3>
+                        <p class="text-gray-600 mb-4">Bank Analytics project for Bank Loan and Revolving Balance</p>
+                        <a href="https://github.com/vaibhavamane/Bank-Analytic" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium">
+                            View Project <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-project-diagram text-purple-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">L&T - DSA</h3>
+                        <p class="text-gray-600 mb-4">Data Structures and Algorithms projects for Larsen & Toubro.</p>
+                        <a href="https://github.com/vaibhavamane" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium">
+                            View Project <i class="fas fa-arrow-right ml-1"></i>    
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-code text-red-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Bank Telemarketing</h3>
+                        <p class="text-gray-600 mb-4">Bank Telemarketing ETL.</p>
+                        <a href="https://github.com/vaibhavamane/Bank-Telemarketing-Campaign" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium">
+                            View Project <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fab fa-python text-yellow-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Python Projects</h3>
+                        <p class="text-gray-600 mb-4">Collection of Python projects for various applications.</p>
+                        <a href="https://github.com/vaibhavamane/Python-Code" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium">
+                            View Project <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center space-x-2">
+    <div class="w-10 h-10 bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg flex items-center justify-center">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                  d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+    </div>
+   </div>
+                        <h3 class="text-xl font-bold mb-2">Job Management System</h3>
+                        <p class="text-gray-600 mb-4">Website for a Job portal with online ordering capabilities.</p>
+                        <a href="https://github.com/vaibhavamane/Online-job-management-system" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium">
+                            View Project <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://github.com/vaibhavamane" target="_blank" class="inline-flex items-center bg-gray-800 hover:bg-gray-900 text-white px-6 py-3 rounded-lg font-semibold transition duration-300">
+                    <i class="fab fa-github mr-2"></i> View More on GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">Contact Me</h2>
+            <div class="w-24 h-1 bg-blue-600 mx-auto mb-12"></div>
+            
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Contact Info -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-xl shadow-lg p-8">
+                            <h3 class="text-2xl font-bold mb-6">Get In Touch</h3>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-phone text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg">Call Me</h4>
+                                        <p class="text-gray-600">+91 8275578011</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-envelope text-green-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg">Email</h4>
+                                        <a href="mailto:vaibhavamane05@gmail.com" class="text-blue-600 hover:text-blue-800">vaibhavamane05@gmail.com</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-map-marker-alt text-purple-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg">Location</h4>
+                                        <p class="text-gray-600">Mumbai, Maharashtra, India</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 pt-8 border-t border-gray-200">
+                                <h4 class="font-bold text-lg mb-4">Connect with me</h4>
+                                <div class="flex space-x-4">
+                                    <a href="https://www.linkedin.com/in/vaibhavamane/" target="_blank" class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 hover:bg-blue-200">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+                                    <a href="https://github.com/vaibhavamane" target="_blank" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-white hover:bg-gray-900">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                    <a href="mailto:vaibhavamane05@gmail.com" class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-600 hover:bg-red-200">
+                                        <i class="fas fa-envelope"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-xl shadow-lg p-8">
+                            <h3 class="text-2xl font-bold mb-6">Send a Message</h3>
+                            
+                            <form id="contact-form" class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="name" class="block text-gray-700 font-medium mb-2">Full Name</label>
+                                        <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter your name">
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="email" class="block text-gray-700 font-medium mb-2">Email Address</label>
+                                        <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter your email">
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label for="subject" class="block text-gray-700 font-medium mb-2">Subject</label>
+                                    <input type="text" id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter subject">
+                                </div>
+                                
+                                <div>
+                                    <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+                                    <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter your message"></textarea>
+                                </div>
+                                
+                                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition duration-300">
+                                    Send Message <i class="fas fa-paper-plane ml-2"></i>
+                                </button>
+                            </form>
+                            
+                            <div id="form-message" class="mt-4 hidden p-4 rounded-lg"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold">Vaibhav Amane</h3>
+                    <p class="text-gray-400 mt-2">Data Analyst | Business Analyst | Power BI Developer</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#home" class="text-gray-300 hover:text-white">Home</a>
+                    <a href="#about" class="text-gray-300 hover:text-white">About</a>
+                    <a href="#projects" class="text-gray-300 hover:text-white">Projects</a>
+                    <a href="#contact" class="text-gray-300 hover:text-white">Contact</a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Vaibhav Amane. All rights reserved.</p>
+               <!-- <p class="mt-2">Designed with ❤️ using Tailwind CSS</p>-->
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" id="back-to-top" class="fixed bottom-6 right-6 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-blue-700 transition duration-300 hidden">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Theme toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
+        const body = document.body;
+        
+        themeToggle.addEventListener('click', toggleTheme);
+        mobileThemeToggle.addEventListener('click', toggleTheme);
+        
+        function toggleTheme() {
+            body.classList.toggle('dark-mode');
+            body.classList.toggle('bg-gray-50');
+            body.classList.toggle('text-gray-800');
+            
+            const themeIcon = themeToggle.querySelector('i');
+            if (body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        }
+        
+        // Active navigation link
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Close mobile menu after clicking a link
+                if (window.innerWidth < 1024) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+        
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Form submission
+        const contactForm = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Simple validation
+            if (!name || !email || !message) {
+                showFormMessage('Please fill in all required fields.', 'error');
+                return;
+            }
+            
+            // Simulate form submission (in a real app, you would send to a server)
+            showFormMessage('Message sent successfully! I\'ll get back to you soon.', 'success');
+            contactForm.reset();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 5000);
+        });
+        
+        function showFormMessage(text, type) {
+            formMessage.textContent = text;
+            formMessage.classList.remove('hidden');
+            
+            if (type === 'success') {
+                formMessage.classList.remove('bg-red-100', 'text-red-700', 'border-red-400');
+                formMessage.classList.add('bg-green-100', 'text-green-700', 'border', 'border-green-400');
+            } else {
+                formMessage.classList.remove('bg-green-100', 'text-green-700', 'border-green-400');
+                formMessage.classList.add('bg-red-100', 'text-red-700', 'border', 'border-red-400');
+            }
+        }
+        
+        // Update active nav link on scroll
+        window.addEventListener('scroll', updateActiveNavLink);
+        
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section');
+            const scrollPos = window.pageYOffset + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+        
+        // Initialize
+        updateActiveNavLink();
+    </script>
+</body>
+</html>
